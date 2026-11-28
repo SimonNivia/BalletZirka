@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#0b0a2a">
 <meta property="og:title" content="Ballet Ucraniano Infanto-Juvenil Zirka">
 <meta property="og:description" content="Identidad ucraniana, tradición y formación artística desde 1989 en Posadas, Misiones.">
-<meta property="og:image" content="img/imgbg-zirka-1.jpg">
-<link rel="icon" href="img/favicon.png" type="image/png">
+<meta property="og:image" content="https://www.balletzirka.org/img/imgbg-zirka-1.jpg">
+<meta property="og:url" content="https://www.balletzirka.org/">
+<link rel="icon" href="img/zirka-logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -250,7 +251,11 @@ nav#nav a:hover::after,nav#nav a.active::after{transform:scaleX(1)}
 .act p{color:var(--soft);font-size:14.5px;max-width:420px}
 .act.photo{grid-column:span 2;grid-row:span 2;background:#0d0b30;min-height:620px}
 .act.photo.wide{grid-row:span 1;min-height:260px}
-.act.photo .bgimg{position:absolute;inset:0;background:var(--bg) center/cover;transition:transform 1.2s var(--ease)}
+.act.photo .bgimg{position:absolute;inset:0;background-size:cover;background-position:var(--pos,center 30%);opacity:0;transition:opacity 1.4s ease,transform 1.2s var(--ease)}
+.act.photo .bgimg.on{opacity:1}
+.act-dots{position:absolute!important;top:22px;right:22px;display:flex;gap:6px;z-index:2}
+.act-dots i{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.45);transition:.4s}
+.act-dots i.on{width:22px;background:var(--gold)}
 .act.photo::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,rgba(9,8,36,.95) 0%,rgba(9,8,36,.35) 55%,rgba(9,8,36,.05) 100%)}
 .act.photo:hover .bgimg{transform:scale(1.07)}
 .act.photo>*:not(.bgimg){position:relative;z-index:1}
@@ -265,12 +270,13 @@ nav#nav a:hover::after,nav#nav a.active::after{transform:scaleX(1)}
 .letters span:nth-child(3n){color:rgba(31,164,99,.6)}
 .letters span.w{font-style:italic;font-size:30px;color:rgba(255,233,166,.7)}
 .act.lang:hover .letters{transform:rotate(-8deg) translateY(-14px)}
-.act.lang{background:linear-gradient(160deg,#16207a,#0d0b30)}
-.act.map{background:var(--map) center top/auto 72% no-repeat,linear-gradient(180deg,#3d5eff,#1fa463 60%,#0d0b30)}
-.act.art{background:var(--petry) center 4%/112% auto no-repeat,radial-gradient(120% 90% at 50% 20%,#1c1760,#0d0b30)}
+.act.lang{background:url('img/idioma-palabras.jpg') center 8%/cover no-repeat,#f3efe6}
+.act.lang:hover{background-size:112% auto}
+.act.map{background:url('img/historia-ucrania.jpg') center 18%/cover no-repeat,#1b2fa8}
+.act.art{background:url('img/arte-pysanka.jpg') 45% 45%/cover no-repeat,#2a0f0f}
 .act.map,.act.art{transition:transform .5s var(--ease),border-color .5s,box-shadow .5s,background-size 1.2s var(--ease)}
-.act.art:hover{background-size:122% auto,auto}
-.act.map:hover{background-size:auto 80%,auto}
+.act.art:hover{background-size:115% auto,auto}
+.act.map:hover{background-size:115% auto,auto}
 .act.embroid{background:linear-gradient(0deg,rgba(9,8,36,.92),rgba(9,8,36,.55)),var(--emb) repeat center/auto 120px}
 .act.cta{grid-column:span 2;background:linear-gradient(120deg,var(--gold),var(--gold-l) 55%,#ffd76a);color:#1a1400;border:0}
 .act.cta p{color:#3d3000}
@@ -752,12 +758,12 @@ footer{position:relative;padding:0 0 30px;background:linear-gradient(180deg,var(
       <h2>Disciplinas y <em class="gold-text">actividades</em></h2>
       <p>Una formación integral que va mucho más allá de la danza.</p>
     </div>
-    <div class="acts"><article class="act reveal photo" style="--bg:url('img/zirka-1.jpg.jpeg')"><div class="bgimg"></div><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M8 21l3-6 3 2v4M11 15l-1-5 4-2 3 3 3-1M10 10l-4 2-2-2"/></svg></div><h3>Danza Ucraniana</h3><p>Técnica y repertorio de danzas tradicionales ucranianas, coreografías grupales y puestas en escena.</p></article>
-      <article class="act reveal lang d1"><div class="letters" aria-hidden="true"><span>Аа</span><span>Бб</span><span>Вв</span><span>Гг</span><span class="w">Привіт</span><span>Ґґ</span><span>Дд</span><span>Ее</span><span>Єє</span><span>Жж</span><span>Зз</span><span>Ии</span><span class="w">Дякую</span><span>Іі</span><span>Її</span><span>Йй</span><span>Кк</span><span>Лл</span><span>Мм</span><span>Нн</span><span class="w">Мова</span><span>Оо</span><span>Пп</span><span>Рр</span><span>Сс</span><span>Тт</span><span>Уу</span><span>Фф</span><span class="w">Зірка</span><span>Хх</span><span>Цц</span><span>Чч</span><span>Шш</span><span>Щщ</span><span>Юю</span><span>Яя</span><span>Аа</span><span>Бб</span><span>Вв</span><span>Гг</span><span>Ґґ</span><span>Дд</span><span>Ее</span><span>Єє</span><span>Жж</span><span>Зз</span><span>Ии</span><span>Іі</span><span>Її</span><span>Йй</span><span>Кк</span><span>Лл</span><span>Мм</span><span>Нн</span><span>Оо</span><span>Пп</span><span>Рр</span><span>Сс</span><span>Тт</span><span>Уу</span><span>Фф</span><span>Хх</span><span>Цц</span><span>Чч</span><span>Шш</span><span>Щщ</span><span>Юю</span><span>Яя</span></div><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 13.5h4"/></svg></div><h3>Idioma Ucraniano</h3><p>Clases de lengua ucraniana para niños y jóvenes, preservando el idioma como parte de la identidad.</p></article>
+    <div class="acts"><article class="act reveal photo"><div class="bgimg on" style="background-image:url('img/danza-sombreros.jpg');--pos:center 30%"></div><div class="bgimg" style="background-image:url('img/danza-ninos.jpg');--pos:center 40%"></div><div class="bgimg" style="background-image:url('img/giro-2.jpg');--pos:center 30%"></div><div class="bgimg" style="background-image:url('img/ronda-1.jpg');--pos:center 40%"></div><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M8 21l3-6 3 2v4M11 15l-1-5 4-2 3 3 3-1M10 10l-4 2-2-2"/></svg></div><h3>Danza Ucraniana</h3><p>Técnica y repertorio de danzas tradicionales ucranianas, coreografías grupales y puestas en escena.</p></article>
+      <article class="act reveal lang d1"><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 13.5h4"/></svg></div><h3>Idioma Ucraniano</h3><p>Clases de lengua ucraniana para niños y jóvenes, preservando el idioma como parte de la identidad.</p></article>
       <article class="act reveal map d2"><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><h3>Historia y Geografía</h3><p>Aprendizaje sobre Ucrania, su historia, cultura y geografía para fortalecer el vínculo con las raíces.</p></article>
       <article class="act reveal embroid d1"><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 4-4 4-4-4zM12 13l4 4-4 4-4-4zM3 12l4-4 4 4-4 4zM13 12l4-4 4 4-4 4z"/></svg></div><h3>Bordado Tradicional</h3><p>Enseñanza del bordado ucraniano (vyshyvanka), técnica ancestral y símbolo de identidad cultural.</p></article>
       <article class="act reveal art d2"><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg></div><h3>Artes Visuales</h3><p>Expresión artística con motivos culturales ucranianos, decoración y artesanías tradicionales.</p></article>
-      <article class="act reveal photo wide" style="--bg:url('img/zirka-3.jpg.jpeg')"><div class="bgimg"></div><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div><h3>Presentaciones</h3><p>Participación en festivales, actos culturales y eventos comunitarios a lo largo del año.</p></article>
+      <article class="act reveal photo wide"><div class="bgimg on" style="background-image:url('img/danza-cintas.jpg');--pos:center 45%"></div><div class="bgimg" style="background-image:url('img/escenario-grupo.jpg');--pos:center 60%"></div><div class="bgimg" style="background-image:url('img/coronas.jpg');--pos:center 45%"></div><div class="bgimg" style="background-image:url('img/escena-teatral.jpg');--pos:center 70%"></div><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div><h3>Presentaciones</h3><p>Participación en festivales, actos culturales y eventos comunitarios a lo largo del año.</p></article>
       <article class="act cta reveal d1"><div class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></div><h3>Inscripciones 2026 abiertas</h3><p>Niños y niñas de 5 a 16 años. Comenzamos en febrero 2026.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSezagDztQ1a3b33PGAxjpB-7SoXQY2ImRDTw68RnHu4w2ZF5w/viewform" target="_blank" rel="noopener">Quiero inscribirme →</a></article></div>
   </div>
 </section>
@@ -959,7 +965,13 @@ const HERO_SLIDES = [
 
 /* GALERÍA: [archivo, categoría]. Categorías: espectaculo | ensayo | evento */
 const CATS = ["espectaculo","ensayo","espectaculo","evento","ensayo","espectaculo","evento","ensayo","espectaculo","evento"];
-const GALLERY = Array.from({length:40},(_,i)=>[`img/zirka-${i+1}.jpg.jpeg`, CATS[i%10]]);
+const NUEVAS = [
+  ["danza-sombreros","espectaculo"],["danza-cintas","espectaculo"],["danza-ninos","espectaculo"],
+  ["coronas","espectaculo"],["giro-2","espectaculo"],["ensayo-grupo","ensayo"],
+  ["ronda-1","espectaculo"],["escenario-grupo","evento"],["circulo","espectaculo"],
+  ["giro-1","espectaculo"],["escena-teatral","espectaculo"],["ronda-2","espectaculo"]
+].map(([f,c])=>[`img/${f}.jpg`,c]);
+const GALLERY = NUEVAS.concat(Array.from({length:41},(_,i)=>[`img/zirka-${i+1}.jpg.jpeg`, CATS[i%10]]));
 const GAL_PAGE = 16;
 /* ══════════════════════════════════════════════════════════ */
 
@@ -1052,6 +1064,19 @@ addEventListener("pointerup",()=>{if(dx0===null)return;dx0=null;lgTrack.classLis
 $$(".lg-card").forEach(c=>{
   c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||dx0!==null)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-8px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
   c.addEventListener("pointerleave",()=>c.style.transform="");
+});
+
+/* Actividades: fotos que rotan en Danza y Presentaciones */
+$$(".act.photo").forEach((card,ci)=>{
+  const layers=$$(".bgimg",card); if(layers.length<2) return;
+  const dots=document.createElement("div"); dots.className="act-dots";
+  dots.innerHTML=layers.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join(""); card.appendChild(dots);
+  let k=0;
+  setTimeout(()=>setInterval(()=>{
+    layers[k].classList.remove("on"); $$("i",dots)[k].classList.remove("on");
+    k=(k+1)%layers.length;
+    layers[k].classList.add("on"); $$("i",dots)[k].classList.add("on");
+  },5200),ci*2600);
 });
 
 /* Actividades: brillo que sigue el mouse */
